@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>MWST Berechnungen</title>
+<meta name="claude:search" content="Lernapp zum Üben der Mehrwertsteuer für die Sekundarstufe I. Acht frei wählbare Levels auf drei Niveaus (G, M, E): Netto und Brutto, Steuersätze, Rückerstattung zwischen Deutschland und der Schweiz in beide Richtungen, mit Tipps, Rechenweg und Taschenrechner. Weisse Dossierseite mit gelbem Balken und gelben Rauten. Mathe-Trainer, Übungs-App.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f0c93a' d='M16 0 32 16 16 32 0 16z'/%3E%3Ctext x='16' y='21.500' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23222'%3E%25%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="#start" class="marke" aria-label="MWST, zur Startseite">MWST</a>
+  <nav>
+    <button type="button" id="btn-regeln">Regeln</button>
+    <button type="button" id="btn-rechner" aria-expanded="false" aria-controls="rechner">Taschenrechner</button>
+  </nav>
+</header>
+
+<main id="seite" tabindex="-1"></main>
+
+<footer><span>MWST Berechnungen · Sekundarstufe I</span><span>Stand der Steuersätze: Dezember 2026</span></footer>
+
+<aside id="rechner" aria-label="Taschenrechner" hidden>
+  <div class="rkopf"><b>Taschenrechner</b><button type="button" id="rechner-zu">Schliessen</button></div>
+  <input id="anzeige" type="text" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Rechnung">
+  <div id="ergebnis" aria-live="polite"></div>
+  <div id="tasten"></div>
+</aside>
+
+<dialog id="regeln" aria-labelledby="regeln-t">
+  <h2 id="regeln-t" tabindex="-1" autofocus style="outline:0">Damit alle gleich rechnen</h2>
+  <table>
+    <thead><tr><th></th><th>Schweiz</th><th>Deutschland</th></tr></thead>
+    <tbody>
+      <tr><th>Normalsatz</th><td>8.1 %</td><td>19 %</td></tr>
+      <tr><th>Reduzierter Satz</th><td>2.6 %</td><td>7 %</td></tr>
+      <tr><th>Übernachtung</th><td>3.8 %</td><td>7 %</td></tr>
+      <tr><th>Rückerstattung möglich</th><td>ab 300 CHF pro Geschäft</td><td>über 50 € pro Rechnung</td></tr>
+      <tr><th>Freigrenze bei der Einreise</th><td>150 CHF pro Person</td><td>300 € pro Person (mit Auto oder Zug)</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Es gilt <b>1 € = 1 CHF</b>, ausser eine Aufgabe nennt einen anderen Kurs.</li>
+    <li>Ist die Freigrenze überschritten, zahlst du die MWST auf den <b>ganzen</b> bezahlten Kaufpreis, nicht nur auf den Teil darüber.</li>
+    <li>Runde auf <b>Rappen oder Cent</b> (zwei Stellen nach dem Komma).</li>
+    <li>In Deutschland heisst die Mehrwertsteuer <b>Umsatzsteuer</b>. Für unter 15-Jährige liegt die deutsche Freigrenze bei 175 €. In der App rechnen wir mit Erwachsenen.</li>
+  </ul>
+  <p class="klein">Vereinfacht für die Schule. Verbindliche Auskunft geben bazg.admin.ch, estv.admin.ch und zoll.de.</p>
+  <button type="button" id="regeln-zu" class="haupt">Schliessen</button>
+</dialog>
+
+<script src="aufgaben.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
